@@ -35,8 +35,14 @@ public class LoginController {
             return "login";
         }
         HttpSession session = request.getSession(true);
-        session.setAttribute("user", userOpt.get());
-        if (userOpt.get().isTakenQuiz()) {
+        User u = userOpt.get();
+        session.setAttribute("user", u);
+        // If admin logs in from main login, redirect to admin panel
+        if ("ADMIN".equals(u.getRole())) {
+            return "redirect:/admin";
+        }
+        // Regular user flow
+        if (u.isTakenQuiz()) {
             return "redirect:/result";
         }
         return "redirect:/quiz/start";
