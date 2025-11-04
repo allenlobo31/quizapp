@@ -21,9 +21,8 @@
 <body>
 <div class="container">
     <h1>Login</h1>
-    <p class="hint">Use seeded accounts if running locally:<br/>
-        - admin@example.com / admin123 (ADMIN)<br/>
-        - user@example.com / user123 (USER)
+    <p class="hint">Login Form<br/>
+
     </p>
     <p class="error" th:if="${error}" th:text="${error}"></p>
     <form th:action="@{/do-login}" method="post">
